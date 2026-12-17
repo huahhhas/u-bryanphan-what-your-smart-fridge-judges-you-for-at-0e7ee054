@@ -14,10 +14,22 @@ LINE = (
 )
 
 
+MAX_CHARS = 180  # kit gate: one sentence, 1-180 characters
+
+
+def render() -> str:
+    """Return the entry line, refusing anything outside the gate."""
+    if not 1 <= len(LINE) <= MAX_CHARS:
+        raise ValueError(f"entry is {len(LINE)} chars, gate is 1-{MAX_CHARS}")
+    if LINE.count(".") != 1 or not LINE.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
+    return LINE
+
+
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+        fh.write(render() + "\n")
 
 
 if __name__ == "__main__":
